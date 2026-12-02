@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -16,7 +17,7 @@ Panel {
   property var hostWidget: null
   property var parentWidget: null
 
-  readonly property color foreground: bar ? bar.barForeground : Color.foreground
+  readonly property color foreground: bar ? bar.barForeground : Commons.Color.foreground
   readonly property color dim: Qt.darker(foreground, 1.55)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
@@ -1790,7 +1791,7 @@ Panel {
             label: "Display Traffic in Bar"
             description: "Show real-time upload and download speeds on the top bar"
             foreground: root.foreground
-            accent: Style.accent || "#38bdf8"
+            accent: Commons.Color.accent
             fontFamily: root.fontFamily
             checked: root.parentWidget ? root.parentWidget.showTraffic : root.showTrafficSetting
             onClicked: {

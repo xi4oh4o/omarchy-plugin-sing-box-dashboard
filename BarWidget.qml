@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -79,7 +80,7 @@ BarWidget {
     initConfigProc.running = true
   }
 
-  readonly property color foreground: bar ? bar.barForeground : Color.foreground
+  readonly property color foreground: bar ? bar.barForeground : Commons.Color.foreground
   readonly property color dim: Qt.darker(foreground, 1.5)
   readonly property color statusColor: online ? "#4caf50" : (httpStatus === 401 ? "#ff9800" : "#f44336")
 
